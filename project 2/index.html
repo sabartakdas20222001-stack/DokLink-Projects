@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareFinder — Find the right hospital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="logo">✚</span> care<span>finder</span></a><nav><a href="#finder">Find hospitals</a><a href="#about">About</a></nav><button class="header-btn" onclick="openEnquiry()">Get help ↗</button></header>
+<section class="hero">
+<div class="hero-copy"><small>● YOUR CARE, YOUR CHOICE</small><h1>Find care that<br><em>feels right.</em></h1><p>Explore hospitals, compare facilities, and take the next step with confidence.</p></div>
+<div class="hero-image"><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=85" alt="Healthcare professional"><div class="image-note">✚ <div><b>Care, made simpler</b><small>Compare options in one place</small></div></div></div>
+</section>
+<main id="finder"><div class="heading"><div><small>HOSPITAL DIRECTORY</small><h2>Find your hospital</h2><p>Search and compare hospitals by location, specialty, and sample availability.</p></div><span class="count">6 sample facilities</span></div>
+<div class="searchbox">⌕ <input id="search" placeholder="Search hospital, location, or specialty…"><button onclick="toggleFilters()">☷ Filters</button></div>
+<div id="filters" class="filters"><label>Specialty<select id="specialty"><option>All specialties</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Oncology</option><option>Gastroenterology</option><option>Pediatrics</option><option>Nephrology</option></select></label><label>Bed availability<select id="availability"><option>Any availability</option><option>Available beds</option><option>Limited beds</option><option>No beds</option></select></label><label>Sort by<select id="sort"><option>Recommended</option><option>Highest rated</option><option>Most beds</option></select></label><button class="reset" onclick="resetFilters()">Reset filters</button></div>
+<div class="results"><span><b id="resultCount">6</b> hospitals found</span><span>● Demo information only</span></div>
+<div id="hospitalGrid" class="grid"></div>
+</main>
+<section class="trust" id="about"><div class="trusticon">✓</div><div><b>Information to help you choose</b><p>Hospital details on this demo are illustrative. Availability, ratings and insurance information are mock values and are not live or clinically verified.</p></div><button onclick="openEnquiry()">Ask a question ↗</button></section>
+<footer><a class="brand smallbrand" href="#"><span class="logo">✚</span> care<span>finder</span></a><span>© 2026 CareFinder · Prototype</span><span>Designed for easier hospital discovery</span></footer>
+<div id="detailModal" class="overlay" onclick="closeModal(event)"><div class="modal" onclick="event.stopPropagation()"><button class="close" onclick="hideDetail()">×</button><div id="detailContent"></div></div></div>
+<div id="enquiryModal" class="overlay" onclick="closeEnquiry(event)"><div class="modal formmodal" onclick="event.stopPropagation()"><button class="close" onclick="closeEnquiry()">×</button><h2>Make an enquiry</h2><p>Share your details and what you need help with.</p><form id="enquiryForm"><label>Full name<input id="name" required placeholder="Your name"></label><label>Phone or email<input id="contact" required placeholder="+91… or name@email.com"></label><label>Hospital of interest<select id="hospitalSelect" required><option value="">Choose hospital</option></select></label><label>Message<textarea id="message" required rows="4" placeholder="Tell us what information you're looking for…"></textarea></label><button class="submit" type="submit">Submit enquiry ↗</button><small class="formnote">Demo only · Your details are not sent or stored.</small></form></div></div>
+<script src="script.js"></script>
+</body></html>
